@@ -58,6 +58,7 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Locksmith",Locksmith.ID,Core,_mod_path);
         RegisterSpriteFromName("Purist",Purist.ID,Core,_mod_path);
         RegisterSpriteFromName("Star",Star.ID,Core,_mod_path);
+        RegisterSpriteFromName("Scout",Scout.ID,Core,_mod_path);
 
         // Register config file or images here.
     }
@@ -404,6 +405,30 @@ Blackmailer.roleValue = Core.RegisterRole(Blackmailer.ID, new RoleMetaData(
                 new Maybe<ID>(), 
                 RoleClassifications.INNOCENT, 
                 new TimeTravelerFactory(), 
+                new Dictionary<ID, int>
+			{
+				{
+					BaseGameIDs.RegionClock,
+					0
+				},
+				{
+					BaseGameIDs.RegionBackAlley,
+					0
+				},
+				{
+					BaseGameIDs.RegionCasino,
+					0
+				},
+				{
+					BaseGameIDs.RegionDocks,
+					0
+				}
+			}));
+            
+			Scout.roleValue = Core.RegisterRole(Scout.ID, new RoleMetaData(
+            Scout.ID.maybe(),
+                RoleClassifications.INNOCENT, 
+                new ScoutFactory(), 
                 new Dictionary<ID, int>
 			{
 				{

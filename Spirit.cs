@@ -97,7 +97,8 @@ public class Spirit : RoleData
 			return _board;
 		}
 		base.overrideWithNewDisguise(list[0].getVisualRole().role, true, false);
-		base.getVisualRole().setLying(list[0].getVisualAlignment() == Alignments.GOOD);
+		if (!_board.getRolesInPlay().Values.Select(_r=>_r.role).Contains(Purist.roleValue)){
+		base.getVisualRole().setLying(list[0].getVisualAlignment() == Alignments.GOOD);}
 		this.dididisguise = true;
 		base.resetInfo();
 		return _board;

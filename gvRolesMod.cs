@@ -5,6 +5,9 @@ using UnityEngine;
 using GRGLib.Maybe;
 using HarmonyLib;
 using HarmonyLib;
+using System;
+using System.Linq;
+
 
 namespace gvRolesMod;
 
@@ -13,7 +16,7 @@ public class gvRolesMod : IDuperyPlugin
 {
     public ID PluginID { get; } = new ID("gv", "gvRolesMod");
 
-    public Version PluginVersion { get; } = new Version(1, 0, 0);
+    public DMF_Lib.Version PluginVersion { get; } = new DMF_Lib.Version(1, 0, 0);
 
     public IDictionary<ID, DependencyData> PluginDependencies { get; } = new Dictionary<ID, DependencyData>();
 
@@ -22,6 +25,8 @@ public class gvRolesMod : IDuperyPlugin
     public string Author => "gv";
 
     public string Description => "A common mod with multiple people (For now, 5KBird, Wingidon, Vitvitcher, 7dni and me (gv) ) where we add roles.";
+
+    private Dictionary<ID,bool> registered_images = new Dictionary<ID,bool>();
 
     public void PreInit(PreInitCore Core, string _mod_path)
     {
@@ -32,9 +37,7 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Analyst",Analyst.ID,Core,_mod_path);
         RegisterSpriteFromName("Prankster",Prankster.ID,Core,_mod_path);
         RegisterSpriteFromName("Cartographer",Cartographer.ID,Core,_mod_path);
-
-
-                RegisterSpriteFromName("Ranger",Ranger.ID,Core,_mod_path);
+        RegisterSpriteFromName("Ranger",Ranger.ID,Core,_mod_path);
         RegisterSpriteFromName("Lecturer",Lecturer.ID,Core,_mod_path);
         RegisterSpriteFromName("Tamer",Tamer.ID,Core,_mod_path);
         RegisterSpriteFromName("Mistwalker",Mistwalker.ID,Core,_mod_path);
@@ -44,7 +47,7 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("GrimReaper",GrimReaper.ID,Core,_mod_path);
         RegisterSpriteFromName("Riot",Riot.ID,Core,_mod_path);
         RegisterSpriteFromName("Bodyswapper",Bodyswapper.ID,Core,_mod_path);
-        //RegisterSpriteFromName("Murderer",Murderer.ID,Core,_mod_path);
+        RegisterSpriteFromName("Murderer",Murderer.ID,Core,_mod_path);
         RegisterSpriteFromName("Forger",Forger.ID,Core,_mod_path);
         RegisterSpriteFromName("Blackmailer",Blackmailer.ID,Core,_mod_path);
         RegisterSpriteFromName("Newscaster",Newscaster.ID,Core,_mod_path);
@@ -59,6 +62,8 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Purist",Purist.ID,Core,_mod_path);
         RegisterSpriteFromName("Star",Star.ID,Core,_mod_path);
         RegisterSpriteFromName("Scout",Scout.ID,Core,_mod_path);
+        RegisterSpriteFromName("TimeTraveler",TimeTraveler.ID,Core,_mod_path);
+        RegisterSpriteFromName("CocktailServeur",CocktailServeur.ID,Core,_mod_path);
 
         // Register config file or images here.
     }
@@ -69,388 +74,42 @@ public class gvRolesMod : IDuperyPlugin
 
         // Register the new role "Instigator" with the framework and save the Roles value
         // for the actual role to use later.
-        Instigator.roleValue = Core.RegisterRole(Instigator.ID, new RoleMetaData(
-            Instigator.ID.maybe(),
-            RoleClassifications.UNDERLING,
-            new InstigatorFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        GuiltyClient.roleValue = Core.RegisterRole(GuiltyClient.ID, new RoleMetaData(
-            GuiltyClient.ID.maybe(),
-            RoleClassifications.UNDERLING,
-            new GuiltyClientFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Contrarian.roleValue = Core.RegisterRole(Contrarian.ID, new RoleMetaData(
-            Contrarian.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new ContrarianFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        TourGuide.roleValue = Core.RegisterRole(TourGuide.ID, new RoleMetaData(
-            TourGuide.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new TourGuideFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Analyst.roleValue = Core.RegisterRole(Analyst.ID, new RoleMetaData(
-            Analyst.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new AnalystFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Prankster.roleValue = Core.RegisterRole(Prankster.ID, new RoleMetaData(
-            Prankster.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new PranksterFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Cartographer.roleValue = Core.RegisterRole(Cartographer.ID, new RoleMetaData(
-            Cartographer.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new CartographerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
 
-
-
-        Ranger.roleValue = Core.RegisterRole(Ranger.ID, new RoleMetaData(
-            Ranger.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new RangerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        Lecturer.roleValue = Core.RegisterRole(Lecturer.ID, new RoleMetaData(
-            Lecturer.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new LecturerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        Tamer.roleValue = Core.RegisterRole(Tamer.ID, new RoleMetaData(
-            Tamer.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new TamerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Mistwalker.roleValue = Core.RegisterRole(Mistwalker.ID, new RoleMetaData(
-            Mistwalker.ID.maybe(),
-            RoleClassifications.TRAITOR,
-            new MistwalkerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        Raven.roleValue = Core.RegisterRole(Raven.ID, new RoleMetaData(
-            Raven.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new RavenFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        Spirit.roleValue = Core.RegisterRole(Spirit.ID, new RoleMetaData(
-            Spirit.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new SpiritFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        Apparition.roleValue = Core.RegisterRole(Apparition.ID, new RoleMetaData(
-            Apparition.ID.maybe(),
-            RoleClassifications.UNDERLING,
-            new ApparitionFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        GrimReaper.roleValue = Core.RegisterRole(GrimReaper.ID, new RoleMetaData(
-            GrimReaper.ID.maybe(),
-            RoleClassifications.TRAITOR,
-            new GrimReaperFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        Riot.roleValue = Core.RegisterRole(Riot.ID, new RoleMetaData(
-            Riot.ID.maybe(),
-            RoleClassifications.TRAITOR,
-            new RiotFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-        Bodyswapper.roleValue = Core.RegisterRole(Bodyswapper.ID, new RoleMetaData(
-            Bodyswapper.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new BodyswapperFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-
-        //Murderer.roleValue = Core.RegisterRole(Murderer.ID, new RoleMetaData(
-        //            Murderer.ID.maybe(),
-        //            RoleClassifications.UNDERLING,
-        //            new MurdererFactory(),
-        //            new Dictionary<ID, int>()
-        //            {
-        //                { BaseGameIDs.RegionClock, 0 }
-        //            }
-        //        ));
-//
-        //
-//
-Forger.roleValue = Core.RegisterRole(Forger.ID, new RoleMetaData(
-            Forger.ID.maybe(),
-            RoleClassifications.UNDERLING,
-            new ForgerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-Blackmailer.roleValue = Core.RegisterRole(Blackmailer.ID, new RoleMetaData(
-            Blackmailer.ID.maybe(),
-            RoleClassifications.UNDERLING,
-            new BlackmailerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Newscaster.roleValue = Core.RegisterRole(Newscaster.ID, new RoleMetaData(
-            Newscaster.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new NewscasterFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        KnowItAll.roleValue = Core.RegisterRole(KnowItAll.ID, new RoleMetaData(
-            KnowItAll.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new KnowItAllFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Jeweler.roleValue = Core.RegisterRole(Jeweler.ID, new RoleMetaData(
-            Jeweler.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new JewelerFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-                { BaseGameIDs.RegionBackAlley, 0 },
-                { BaseGameIDs.RegionCasino, 0 },
-                { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        HorseBetter.roleValue = Core.RegisterRole(HorseBetter.ID, new RoleMetaData(
-            HorseBetter.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new HorseBetterFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionCasino, 0 }
-            }
-        ));
-        Banco.roleValue = Core.RegisterRole(Banco.ID, new RoleMetaData(
-            Banco.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new BancoFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionCasino, 0 }
-            }
-        ));
-        DartPlayer.roleValue = Core.RegisterRole(DartPlayer.ID, new RoleMetaData(
-            DartPlayer.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new DartPlayerFactory(),
-            new Dictionary<ID, int>()
-            {
-               { BaseGameIDs.RegionCasino, 0 }
-            }
-        ));
-        BingoCaller.roleValue = Core.RegisterRole(BingoCaller.ID, new RoleMetaData(
-            BingoCaller.ID.maybe(),
-            RoleClassifications.TRAITOR,
-            new BingoCallerFactory(),
-            new Dictionary<ID, int>()
-            {
-               { BaseGameIDs.RegionCasino, 0 }
-            }
-        ));
-        Plumber.roleValue = Core.RegisterRole(Plumber.ID, new RoleMetaData(
-            Plumber.ID.maybe(),
-            RoleClassifications.MEDDLER,
-            new PlumberFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionCasino, 0 }
-            }
-        ));
-        Locksmith.roleValue = Core.RegisterRole(Locksmith.ID, new RoleMetaData(
-            Locksmith.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new LocksmithFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 }
-            }
-        ));
-
-        Purist.roleValue = Core.RegisterRole(Purist.ID, new RoleMetaData(
-            Purist.ID.maybe(),
-            RoleClassifications.TRAITOR,
-            new PuristFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-               { BaseGameIDs.RegionBackAlley, 0 },
-               { BaseGameIDs.RegionCasino, 0 },
-               { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-        Star.roleValue = Core.RegisterRole(Star.ID, new RoleMetaData(
-            Star.ID.maybe(),
-            RoleClassifications.INNOCENT,
-            new StarFactory(),
-            new Dictionary<ID, int>()
-            {
-                { BaseGameIDs.RegionClock, 0 },
-               { BaseGameIDs.RegionBackAlley, 0 },
-               { BaseGameIDs.RegionCasino, 0 },
-               { BaseGameIDs.RegionDocks, 0 }
-            }
-        ));
-			TimeTraveler.roleValue = Core.RegisterRole(TimeTraveler.ID, new RoleMetaData(
-                new Maybe<ID>(), 
-                RoleClassifications.INNOCENT, 
-                new TimeTravelerFactory(), 
-                new Dictionary<ID, int>
-			{
-				{
-					BaseGameIDs.RegionClock,
-					0
-				},
-				{
-					BaseGameIDs.RegionBackAlley,
-					0
-				},
-				{
-					BaseGameIDs.RegionCasino,
-					0
-				},
-				{
-					BaseGameIDs.RegionDocks,
-					0
-				}
-			}));
-            
-			Scout.roleValue = Core.RegisterRole(Scout.ID, new RoleMetaData(
-            Scout.ID.maybe(),
-                RoleClassifications.INNOCENT, 
-                new ScoutFactory(), 
-                new Dictionary<ID, int>
-			{
-				{
-					BaseGameIDs.RegionClock,
-					0
-				},
-				{
-					BaseGameIDs.RegionBackAlley,
-					0
-				},
-				{
-					BaseGameIDs.RegionCasino,
-					0
-				},
-				{
-					BaseGameIDs.RegionDocks,
-					0
-				}
-			}));
-
-
-
+            Instigator.roleValue = RegisterRole(Core, Instigator.ID,new InstigatorFactory(),classification:RoleClassifications.UNDERLING);
+            GuiltyClient.roleValue = RegisterRole(Core, GuiltyClient.ID,new GuiltyClientFactory(),classification:RoleClassifications.UNDERLING);
+            Contrarian.roleValue = RegisterRole(Core, Contrarian.ID,new ContrarianFactory(),classification:RoleClassifications.MEDDLER);
+            TourGuide.roleValue = RegisterRole(Core, TourGuide.ID,new TourGuideFactory());
+            Analyst.roleValue = RegisterRole(Core, Analyst.ID,new AnalystFactory());
+            Prankster.roleValue = RegisterRole(Core, Prankster.ID,new PranksterFactory(),classification:RoleClassifications.MEDDLER);
+            Cartographer.roleValue = RegisterRole(Core, Cartographer.ID,new CartographerFactory());
+            Ranger.roleValue = RegisterRole(Core, Ranger.ID,new RangerFactory(),generic:false,office:true);
+            Lecturer.roleValue = RegisterRole(Core, Lecturer.ID,new LecturerFactory(),classification:RoleClassifications.MEDDLER,generic:false,office:true);
+            Tamer.roleValue = RegisterRole(Core, Tamer.ID,new TamerFactory(),classification:RoleClassifications.MEDDLER,generic:false,docks:true);
+            Mistwalker.roleValue = RegisterRole(Core, Mistwalker.ID,new MistwalkerFactory(),classification:RoleClassifications.TRAITOR);
+            Raven.roleValue = RegisterRole(Core, Raven.ID,new RavenFactory());
+            Spirit.roleValue = RegisterRole(Core, Spirit.ID,new SpiritFactory(),classification:RoleClassifications.MEDDLER);
+            Apparition.roleValue = RegisterRole(Core, Apparition.ID,new ApparitionFactory(),classification:RoleClassifications.UNDERLING);
+            GrimReaper.roleValue = RegisterRole(Core, GrimReaper.ID,new GrimReaperFactory(),classification:RoleClassifications.TRAITOR);
+            Riot.roleValue = RegisterRole(Core, Riot.ID,new RiotFactory(),classification:RoleClassifications.TRAITOR,generic:false,office:true);
+            Bodyswapper.roleValue = RegisterRole(Core, Bodyswapper.ID,new BodyswapperFactory(),classification:RoleClassifications.MEDDLER);
+            Murderer.roleValue = RegisterRole(Core, Murderer.ID,new MurdererFactory(),classification:RoleClassifications.UNDERLING,generic:false,office:true);
+            Forger.roleValue = RegisterRole(Core, Forger.ID,new ForgerFactory(),classification:RoleClassifications.UNDERLING);
+            Blackmailer.roleValue = RegisterRole(Core, Blackmailer.ID,new BlackmailerFactory(),classification:RoleClassifications.UNDERLING);
+            Newscaster.roleValue = RegisterRole(Core, Newscaster.ID,new NewscasterFactory());
+            KnowItAll.roleValue = RegisterRole(Core, KnowItAll.ID,new KnowItAllFactory(),classification:RoleClassifications.MEDDLER);
+            Jeweler.roleValue = RegisterRole(Core, Jeweler.ID,new JewelerFactory());
+            HorseBetter.roleValue = RegisterRole(Core, HorseBetter.ID,new HorseBetterFactory(),generic:false,casino:true);
+            Banco.roleValue = RegisterRole(Core, Banco.ID,new BancoFactory(),generic:false,casino:true);
+            DartPlayer.roleValue = RegisterRole(Core, DartPlayer.ID,new DartPlayerFactory(),generic:false,casino:true);
+            BingoCaller.roleValue = RegisterRole(Core, BingoCaller.ID,new BingoCallerFactory(),classification:RoleClassifications.TRAITOR,generic:false,casino:true);
+            Plumber.roleValue = RegisterRole(Core, Plumber.ID,new PlumberFactory(),classification:RoleClassifications.MEDDLER,generic:false,casino:true);
+            Locksmith.roleValue = RegisterRole(Core, Locksmith.ID,new LocksmithFactory(),generic:false,office:true);
+            Purist.roleValue = RegisterRole(Core, Purist.ID,new PuristFactory(),classification:RoleClassifications.TRAITOR);
+            Star.roleValue = RegisterRole(Core, Star.ID,new StarFactory());
+            TimeTraveler.roleValue = RegisterRole(Core, TimeTraveler.ID,new TimeTravelerFactory());
+            Scout.roleValue = RegisterRole(Core, Scout.ID,new ScoutFactory());
+            CocktailServeur.roleValue = RegisterRole(Core, CocktailServeur.ID,new CocktailServeurFactory(),generic:false,casino:true);
+        
 
 
 
@@ -470,6 +129,7 @@ Blackmailer.roleValue = Core.RegisterRole(Blackmailer.ID, new RoleMetaData(
         if (File.Exists(text))
         {
             Core.RegisterImage(id, text);
+            registered_images[id]=true;
             return;
         }
         Debug.LogError(string.Concat(new string[]
@@ -481,4 +141,32 @@ Blackmailer.roleValue = Core.RegisterRole(Blackmailer.ID, new RoleMetaData(
             ")"
         }));
     }
+
+    private Roles RegisterRole(InitCore Core, ID id, IRoleDataFactory factory, RoleClassifications classification = RoleClassifications.INNOCENT,bool generic=true, bool office=false, bool casino=false,bool docks=false){
+			
+			Dictionary<ID,int> dict_regions=new Dictionary<ID, int>();
+				if (generic || office)
+				{dict_regions[BaseGameIDs.RegionClock]=0;}
+				if (generic || casino)
+				{dict_regions[BaseGameIDs.RegionCasino]=0;}
+				if (generic || docks)
+				{dict_regions[BaseGameIDs.RegionDocks]=0;}
+				if (generic)
+				{dict_regions[BaseGameIDs.RegionBackAlley]=0;}
+                if (registered_images.GetValueOrDefault(id,false)) {
+				return Core.RegisterRole(id, new RoleMetaData(
+				id.maybe<ID>(), 
+				classification, 
+				factory, dict_regions));}
+				else
+{
+			Debug.LogError(string.Format("Could not load image for role {0}!", id));
+			return Core.RegisterRole(id, new RoleMetaData(
+				new Maybe<ID>(), 
+				classification, 
+				factory, dict_regions));}
+			
+}
+
+
 }

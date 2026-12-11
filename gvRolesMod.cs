@@ -21,7 +21,7 @@ public class gvRolesMod : IDuperyPlugin
 
     public string Author => "gv";
 
-    public string Description => "A common mod with multiple people (For now, 5KBird, Wingidon, Vitvitcher and me (gv) ) where we add roles.";
+    public string Description => "A common mod with multiple people (For now, 5KBird, Wingidon, Vitvitcher, 7dni and me (gv) ) where we add roles.";
 
     public void PreInit(PreInitCore Core, string _mod_path)
     {
@@ -400,6 +400,29 @@ Blackmailer.roleValue = Core.RegisterRole(Blackmailer.ID, new RoleMetaData(
                { BaseGameIDs.RegionDocks, 0 }
             }
         ));
+			TimeTraveler.roleValue = Core.RegisterRole(TimeTraveler.ID, new RoleMetaData(
+                new Maybe<ID>(), 
+                RoleClassifications.INNOCENT, 
+                new TimeTravelerFactory(), 
+                new Dictionary<ID, int>
+			{
+				{
+					BaseGameIDs.RegionClock,
+					0
+				},
+				{
+					BaseGameIDs.RegionBackAlley,
+					0
+				},
+				{
+					BaseGameIDs.RegionCasino,
+					0
+				},
+				{
+					BaseGameIDs.RegionDocks,
+					0
+				}
+			}));
 
 
 

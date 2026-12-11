@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("gvRolesMod")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c49bdb4b1cf13f834a484514a60f254ddb92e564")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1850fc8aeb3caa93bed9bba12f8c861afc7f8e89")]
 [assembly: System.Reflection.AssemblyProductAttribute("gvRolesMod")]
 [assembly: System.Reflection.AssemblyTitleAttribute("gvRolesMod")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

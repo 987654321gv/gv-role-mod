@@ -17,3 +17,4 @@ C:\Users\Elève\OneDrive\Bureau\Dupery data\BepInEx Mod\Test Mod\DuperyModdingFr
 C:\Users\Elève\OneDrive\Bureau\Dupery data\BepInEx Mod\Test Mod\DuperyModdingFramework-development\gvRoles\obj\Debug\netstandard2.1\gvRolesMod.dll
 C:\Users\Elève\OneDrive\Bureau\Dupery data\BepInEx Mod\Test Mod\DuperyModdingFramework-development\gvRoles\obj\Debug\netstandard2.1\gvRolesMod.pdb
 C:\Users\Elève\OneDrive\Bureau\Dupery data\BepInEx Mod\Test Mod\DuperyModdingFramework-development\gvRoles\obj\Debug\netstandard2.1\MyPluginInfo.cs
+C:\Users\Elève\OneDrive\Bureau\Dupery data\BepInEx Mod\Test Mod\DuperyModdingFramework-development\gvRoles\obj\Debug\netstandard2.1\gvRolesMod.sourcelink.json

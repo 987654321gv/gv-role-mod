@@ -6,6 +6,7 @@ using GRGLib.Maybe;
 using GRGLib.Serializable;
 using Save;
 using UnityEngine;
+using GRGLib.Extensions.Random;
 using Random = System.Random;
 
 
@@ -34,6 +35,8 @@ public class TimeTraveler : RoleData
     // Token: 0x06000011 RID: 17
     public TimeTraveler(RoleDataSave _save, Maybe<RoleInfoSave> _info, Maybe<RoleDataSave> _disguise, Random _random, Func<RoleDataSave, RoleData> _from_save) : base(_save, _info, _disguise, _random, _from_save)
     {
+		this.to_announce = (from _r in _save.unique_data.fromStringCommaSeperate()
+		select (Roles)_r).ToList<Roles>();
     }
 
     // Token: 0x17000008 RID: 8
@@ -102,69 +105,73 @@ public class TimeTraveler : RoleData
     }
 
     // Token: 0x06000019 RID: 25
-    public override string generateInfoString(CaseSnapshot _snap)
-    {
-        if (this.savedStatement != null)
-        {
-            return this.savedStatement;
-        }
-        List<RoleData> list = (from r in _snap.board.getRolesInPlay().Values
-        where r.getAddress() != this.getAddress()
-        select r).ToList<RoleData>();
-        List<RoleData> list2 = (from r in list
-        where r.getTrueAlignment() == Alignments.EVIL
-        select r).ToList<RoleData>();
-        List<RoleData> list3 = (from r in list
-        where r.getTrueAlignment() == Alignments.GOOD
-        select r).ToList<RoleData>();
-        RoleData first;
-        RoleData roleData;
-        if (!base.has_bad_info)
-        {
-            if (list2.Count == 0 || list.Count < 2)
-            {
-                return this.savedStatement = "The future is... blank. Weird.";
-            }
-            first = list2[this.random.Next(list2.Count)];
-            List<RoleData> list4 = (from r in list
-            where r != first
-            select r).ToList<RoleData>();
-            roleData = list4[this.random.Next(list4.Count)];
-        }
-        else
-        {
-            if (list3.Count < 2)
-            {
-                return this.savedStatement = "The future is... blank. Weird.";
-            }
-            first = list3[this.random.Next(list3.Count)];
-            List<RoleData> list5 = (from r in list3
-            where r != first
-            select r).ToList<RoleData>();
-            roleData = list5[this.random.Next(list5.Count)];
-        }
-        if (this.random.Next(2) == 0)
-        {
-            RoleData first2 = roleData;
-            roleData = first;
-            first = first2;
-        }
-        string name_coloured = first.getVisualRole().name_coloured;
-        string name_coloured2 = roleData.getVisualRole().name_coloured;
-        return this.savedStatement = string.Concat(new string[]
-        {
-            "I've been to the future. Either the ",
-            name_coloured,
-            " or the ",
-            name_coloured2,
-            " ends up in handcuffs."
-        });
-    }
+   public override string generateInfoString(CaseSnapshot _snap)
+	{
+		bool flag = this.savedStatement != null;
+		string result;
+		if (flag)
+		{
+			result = this.savedStatement;
+		}
+		else
+		{
+			List<Roles> list = (from r in _snap.board.getRolesInPlay().Values
+			where r.getAddress() != base.getAddress()
+			select r.getVisualAppearance()).ToList<Roles>();
+			List<Roles> evils_appearances = (from r in _snap.board.getRolesInPlay().Values
+			where r.getVisualAlignment() == Alignments.EVIL
+			select r.getVisualAppearance()).ToList<Roles>();
+			List<Roles> good_only = (from r in _snap.board.getRolesInPlay().Values
+			where r.getVisualAlignment() == Alignments.GOOD && !evils_appearances.Contains(r.getVisualAppearance()) && r.getAddress() != this.getAddress()
+			select r.getVisualAppearance()).ToList<Roles>();
+			if (!list.Contains(base.getVisualAppearance()) && evils_appearances.Contains(base.getVisualAppearance()))
+			{
+				evils_appearances.Remove(base.getVisualAppearance());
+			}
+			to_announce = new List<Roles>();
+			string blank_info = "The future is... blank. Weird.";
+			if (!base.has_bad_info)
+			{
+				if (evils_appearances.Count == 0 || list.Count < 2)
+				{
+					return this.savedStatement = blank_info;
+				}
+				to_announce.Add( evils_appearances.getRandomElementFromList(random));
+				list.Remove(to_announce.First());
+				to_announce.Add(list.getRandomElementFromList(random));
+			}
+			else
+			{
+				if (good_only.Count < 2)
+				{
+					return this.savedStatement = blank_info;
+				}
+				to_announce.Add( good_only.getRandomElementFromList(random));
+				good_only.Remove(to_announce.First());
+				to_announce.Add(good_only.getRandomElementFromList(random));
+			}
+			to_announce.shuffle(random);
+			if (to_announce.Count<2)
+				{return this.savedStatement = blank_info;}
+			string name_coloured = to_announce[0].toString();
+			string name_coloured2 = to_announce[1].toString();
+			result = (this.savedStatement = string.Concat(new string[]
+			{
+				"I've been to the future. Either the ",
+				name_coloured,
+				" or the ",
+				name_coloured2,
+				" ends up in handcuffs."
+			}));
+		}
+		return result;
+	}
 
     // Token: 0x0600001A RID: 26
     public override string getUniqueSaveData()
     {
-        return "";
+		return (from _r in this.to_announce
+		select (int)_r).ToList<int>().toStringCommaSeperated();
     }
 
     // Token: 0x17000015 RID: 21
@@ -183,7 +190,17 @@ public class TimeTraveler : RoleData
                     " I ",
                     Keywords.ANNOUNCE.toString(),
                     " are good."
-                }))
+                })),
+				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, string.Concat(new string[]
+				{
+					"I ",
+					Keywords.ANNOUNCE.toString(),
+					" the ",
+					Keywords.APPEARANCE.toString(),
+					" of the ",
+					TextHelper.roles,
+					" I am talking about."
+				}))
             };
         }
     }
@@ -197,12 +214,26 @@ public class TimeTraveler : RoleData
             return "7dni";
         }
     }
+	public override bool has_hover_focus
+	{
+		get
+		{
+			return this.to_announce.Count>0;
+		}
+	}
 
+	// Token: 0x0600199A RID: 6554 RVA: 0x000778D0 File Offset: 0x00075AD0
+	public override bool checkHoverFocus(CaseSnapshot _snap, Vector2Int _position, Either<RoleData, LocationData> _occupent)
+	{
+		return _occupent.is_a && _occupent.maybe_a.value.getIsInvestigated() && !_occupent.maybe_a.value.getIsArrested() &&  to_announce.Contains(_occupent.maybe_a.value.getVisualRole().role) && !_occupent.maybe_a.value.getIsObscured();
+	}
     // Token: 0x04000006 RID: 6
     public static Roles roleValue;
 
     // Token: 0x04000007 RID: 7
     private string savedStatement;
+    private List<Roles> to_announce = new List<Roles>();
+
 }
 public class TimeTravelerFactory : IRoleDataFactory
 	{

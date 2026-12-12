@@ -64,6 +64,8 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Scout",Scout.ID,Core,_mod_path);
         RegisterSpriteFromName("TimeTraveler",TimeTraveler.ID,Core,_mod_path);
         RegisterSpriteFromName("CocktailServeur",CocktailServeur.ID,Core,_mod_path);
+        RegisterSpriteFromName("Hypnotist",Hypnotist.ID,Core,_mod_path);
+        RegisterSpriteFromName("Silent",Silent.ID,Core,_mod_path);
 
         // Register config file or images here.
     }
@@ -109,6 +111,8 @@ public class gvRolesMod : IDuperyPlugin
             TimeTraveler.roleValue = RegisterRole(Core, TimeTraveler.ID,new TimeTravelerFactory());
             Scout.roleValue = RegisterRole(Core, Scout.ID,new ScoutFactory());
             CocktailServeur.roleValue = RegisterRole(Core, CocktailServeur.ID,new CocktailServeurFactory(),generic:false,casino:true);
+            Hypnotist.roleValue = RegisterRole(Core, Hypnotist.ID,new HypnotistFactory(), classification:RoleClassifications.UNDERLING);
+            Silent.roleValue = RegisterRole(Core, Silent.ID,new SilentFactory(), classification:RoleClassifications.TRAITOR);
         
 
 

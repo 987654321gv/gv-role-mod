@@ -231,7 +231,7 @@ public class Murderer : ModdedOfficeRoleData, IAmClockRole
 	private const int kill_hour = 24;
 
 	// Token: 0x04001FBD RID: 8125
-	private int next_kill;
+	private int next_kill=24;
 
 	// Token: 0x04001FBE RID: 8126
 	private List<int> killed_targets = new List<int>();

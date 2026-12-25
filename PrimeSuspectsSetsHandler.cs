@@ -46,6 +46,7 @@ class PrimeSuspectPatches
         [HarmonyPrefix]
         static bool orderRolesPatch(ref RoleSetInfoStruct __instance)
         {
+            if (!RolesSetsHelper.secrets.Keys.Contains(__instance.set_name)){return true;}
             List<Roles> set_secrets = RolesSetsHelper.secrets.GetValueOrDefault(__instance.set_name,new List<Roles>());
             __instance.set_roles = __instance.set_roles.OrderBy(delegate(Roles _e)
 			{

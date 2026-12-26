@@ -213,7 +213,7 @@ public class Minter : ModdedCasinoRoleData, IHaveAbility, IHaveRoleAbility
 		}
 		this.chips_given = this.chips_banked;
 		this.chips_banked = 0;
-		base.casino_case.spendChips(6);
+		base.casino_case.spendChips(ability_cost);
 		if (!base.has_bad_info)
 		{
 			base.casino_case.gainChips(this.chips_given);
@@ -269,7 +269,7 @@ public class Minter : ModdedCasinoRoleData, IHaveAbility, IHaveRoleAbility
 	private const int royalty_card = 20;
 
 	// Token: 0x04000185 RID: 389
-	private const int ability_cost = 6;
+	private const int ability_cost = 4;
 
 	// Token: 0x04000186 RID: 390
 	private int chips_banked;

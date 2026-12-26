@@ -136,7 +136,7 @@ public class Contrarian : RoleData
 	// Token: 0x06003C6F RID: 15471 RVA: 0x0003D368 File Offset: 0x0003B568
 	protected override Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> onKillAction(Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> _board, CaseActionPayload _payload, int _murdered_address, Maybe<RoleData> _killer)
 	{
-		if (base.has_bad_info || _murdered_address != base.address || !_killer.is_some)
+		if (base.has_bad_info || _murdered_address != base.address)
 		{
 			return _board;
 		}

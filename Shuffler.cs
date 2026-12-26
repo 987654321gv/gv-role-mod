@@ -196,7 +196,7 @@ public class Shuffler : ModdedCasinoRoleData, IHaveAbility, IHaveRoleAbility
 			Debug.LogError("Payload is not casino payload! This is not allowed!");
 			return base.onAbilityUsedAction(_board, _payload, _ability_user_address, _target_addresses);
 		}
-		base.casino_case.spendChips(4);
+		base.casino_case.spendChips(ability_cost);
 		CasinoCard left_card = casinoCaseActionPayload.left_card;
 		CasinoCard right_card = casinoCaseActionPayload.right_card;
 		this.numberdiscarded += 2;
@@ -231,7 +231,7 @@ public class Shuffler : ModdedCasinoRoleData, IHaveAbility, IHaveRoleAbility
 	private const int royalty_card = 20;
 
 	// Token: 0x04000179 RID: 377
-	private const int ability_cost = 4;
+	private const int ability_cost = 2;
 
 	// Token: 0x0400017A RID: 378
 	private int numberdiscarded;

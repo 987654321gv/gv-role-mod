@@ -41,12 +41,11 @@ public class Silvertongue : RoleData
         {
             return new List<ValueTuple<DescriptionType, string>>
             {
+                new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, "Unlike most other " + TextHelper.underlingRoles + ", I do not " + Keywords.LIE.toString() + "."),
                 new ValueTuple<DescriptionType, string>(DescriptionType.LYING_OR_TAINTED, string.Concat(new string[]
                 {
-                    $"When I am {TextHelper.tainted} I will {Keywords.LIE.toString()} but my behaviour will otherwise not change."
-                })),
-
-                new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, "Unlike most other " + TextHelper.underlingRoles + ", I do not " + Keywords.LIE.toString())
+                    $"When I am {TextHelper.tainted}, I will {Keywords.LIE.toString()} but my behaviour will otherwise not change."
+                }))
             };
         }
     }

@@ -77,6 +77,7 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Minter", Minter.ID, Core, _mod_path);
         RegisterSpriteFromName("Shuffler", Shuffler.ID, Core, _mod_path);
         RegisterSpriteFromName("Stacker", Stacker.ID, Core, _mod_path);
+        RegisterSpriteFromName("Silvertongue", Silvertongue.ID, Core, _mod_path);
 
         // Register config file or images here.
     }
@@ -135,6 +136,7 @@ public class gvRolesMod : IDuperyPlugin
             Minter.roleValue = RegisterRole(Core, Minter.ID, new MinterFactory(), generic:false, casino:true);
             Shuffler.roleValue = RegisterRole(Core, Shuffler.ID, new ShufflerFactory(), generic:false,casino:true);
             Stacker.roleValue = RegisterRole(Core, Stacker.ID, new StackerFactory(),classification:RoleClassifications.TRAITOR, generic:false,casino:true);
+            Silvertongue.roleValue = RegisterRole(Core, Silvertongue.ID, new SilvertongueFactory(), classification: RoleClassifications.UNDERLING);
 
 
 

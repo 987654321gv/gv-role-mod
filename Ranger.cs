@@ -47,7 +47,9 @@ public class Ranger : RoleData
 		{
 			return string.Concat(new string[]
 			{
-				"I ",
+				"When ",
+				TextHelper.investigated,
+				", I ",
 				Keywords.ANNOUNCE.toString(),
 				" how many ",
 				Keywords.STEPS.toString(),

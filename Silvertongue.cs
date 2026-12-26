@@ -11,8 +11,6 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using Random = System.Random;
 
-namespace WingPlugin;
-
 public class Silvertongue : RoleData
 {
     public static ID ID { get; } = new ID("gvRolesMod", "Silvertongue");

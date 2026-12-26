@@ -115,6 +115,7 @@ public static class RolesSetsHelper{
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Angel.roleValue,Raven.roleValue,Spirit.roleValue,Apparition.roleValue,GrimReaper.roleValue},"Bloodbath");
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.GOOD_COP,Roles.EMPATH,Roles.CONMAN,Roles.BAD_COP,Riot.roleValue},"Tipping Scales", RoleSetsGraph.SetsType.OFFICE);
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.DOPPELGANGER,Roles.MYTHOMANIAC,Roles.COPYCAT,Roles.STALKER,Bodyswapper.roleValue},"Identity Theft", RoleSetsGraph.SetsType.OFFICE);
+        _regionData.register_modded_set(ref tier_up_sets, new List<Roles>{TourGuide.roleValue,KnowItAll.roleValue,Roles.CONMAN,Blackmailer.roleValue,Silvertongue.roleValue },"False Confirmations");
     }
     public static RoleSetsGraph get_moded_set(List<Roles> roles, string name, 
     RoleSetsGraph.SetsType type = RoleSetsGraph.SetsType.OFFICE | RoleSetsGraph.SetsType.DOCKS | RoleSetsGraph.SetsType.CASINO,

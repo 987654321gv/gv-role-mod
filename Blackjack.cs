@@ -131,7 +131,10 @@ public override string english_name
 			return false;
 		}
 	}
-
+	public override RoleGenerationConstraints getGenerationConstraints()
+	{
+		return new RoleGenerationConstraints(RoleGenerationMarkers.SELF_CONFIRM);
+	}
 	// Token: 0x060006F4 RID: 1780
 	protected override Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> onCardDrawnAction(Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> _board, CasinoCaseActionPayload _payload, List<CasinoCard> _discarded, List<CasinoCard> _new_cards)
 	{
@@ -141,7 +144,7 @@ public override string english_name
 		}
 		_discarded.ForEach(delegate(CasinoCard card)
 		{
-			this.current_count += (card.is_face_card ? card.value : 10);
+			this.current_count += (card.is_face_card ? 10 : card.value);
 			if (this.current_count == 21)
 			{
 				base.casino_case.gainChips(21);

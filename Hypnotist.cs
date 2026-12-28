@@ -157,7 +157,8 @@ public override string english_name
 		{
 			new TransformToClassPositionedWithBlacklist(this.role, RoleClassifications.INNOCENT, RoleClassifications.UNDERLING, GCPositionPatches.ALL_POSITIONS, new List<Roles>
 			{
-				Hypnotist.roleValue
+				Hypnotist.roleValue,
+				Roles.BAD_COP
 			}),
 			new SuspectRequireRoleGC(RoleClassifications.UNDERLING, 3, false, true),
 			//new AvoidInPlayRoleGC(DisguiseConstraintType.ALWAYS_IGNORE, new Roles[]

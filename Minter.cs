@@ -224,7 +224,7 @@ public class Minter : ModdedCasinoRoleData, IHaveAbility, IHaveRoleAbility
 	// Token: 0x06000627 RID: 1575 RVA: 0x0001324C File Offset: 0x0001144C
 	protected override string defaultFillDescription(string _description)
 	{
-		return _description.Replace(RoleData.loc_marker_1, 6.ToString());
+		return _description.Replace(RoleData.loc_marker_1, 4.ToString());
 	}
 
 	// Token: 0x1700018B RID: 395

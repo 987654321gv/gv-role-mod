@@ -211,7 +211,7 @@ public class Shuffler : ModdedCasinoRoleData, IHaveAbility, IHaveRoleAbility
 	// Token: 0x060005EF RID: 1519 RVA: 0x00012DA8 File Offset: 0x00010FA8
 	protected override string defaultFillDescription(string _description)
 	{
-		return _description.Replace(RoleData.loc_marker_1, 4.ToString());
+		return _description.Replace(RoleData.loc_marker_1, 2.ToString());
 	}
 
 	// Token: 0x1700017A RID: 378

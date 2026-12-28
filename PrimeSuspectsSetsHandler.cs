@@ -118,7 +118,7 @@ public static class RolesSetsHelper{
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.DOPPELGANGER,Roles.MYTHOMANIAC,Roles.COPYCAT,Roles.STALKER,Bodyswapper.roleValue},"Identity Theft", RoleSetsGraph.SetsType.OFFICE);
         _regionData.register_modded_set(ref tier_up_sets, new List<Roles>{TourGuide.roleValue,KnowItAll.roleValue,Roles.CONMAN,Blackmailer.roleValue,Silvertongue.roleValue },"False Confirmations");
         _regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Trapper.roleValue,Ranger.roleValue,Forger.roleValue,Roles.SNIPER,PoisonPen.roleValue},"Social Distancing", RoleSetsGraph.SetsType.OFFICE);
-		_regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Jewler.roleValue,Roles.STALKER,Roles.MOBSTER,Conformist.roleValue,Ringleader.roleValue },"Peer Pressure",RoleSetsGraph.SetsType.OFFICE);
+		_regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Jeweler.roleValue,Roles.STALKER,Roles.MOBSTER,Conformist.roleValue,Ringleader.roleValue },"Peer Pressure",RoleSetsGraph.SetsType.OFFICE);
 		_regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Shuffler.roleValue,Minter.roleValue,Roles.MUTT,Roles.JOKER_R,Stacker.roleValue },"Card Collector", RoleSetsGraph.SetsType.CASINO);
     }
     public static RoleSetsGraph get_moded_set(List<Roles> roles, string name, 

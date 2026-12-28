@@ -11,18 +11,18 @@ using System.Linq;
 using GRGLib.Extensions.Random;
 
 // Token: 0x0200082A RID: 2090
-public class Trapper : RoleData
+public class Tracker : RoleData
 {
 
-    public static ID ID { get; } = new ID("gvRolesMod", "Trapper");
+    public static ID ID { get; } = new ID("gvRolesMod", "Tracker");
 
-    public Trapper(Random _random) : base(_random) { }
+    public Tracker(Random _random) : base(_random) { }
 
-    public Trapper(Random _random, RoleData _true_self) : base(_random, _true_self) { }
+    public Tracker(Random _random, RoleData _true_self) : base(_random, _true_self) { }
 
-    public Trapper(int _address, Vector2Int _board_position, Random _random, Maybe<RoleData> _true_self, SerializableDictionary<string, SpecialFlagData> _special_flags) : base(_address, _board_position, _random, _true_self, _special_flags) { }
+    public Tracker(int _address, Vector2Int _board_position, Random _random, Maybe<RoleData> _true_self, SerializableDictionary<string, SpecialFlagData> _special_flags) : base(_address, _board_position, _random, _true_self, _special_flags) { }
 
-	public Trapper(RoleDataSave _save, Maybe<RoleInfoSave> _info, Maybe<RoleDataSave> _disguise, System.Random _random, Func<RoleDataSave, RoleData> _from_save) : base(_save, _info, _disguise, _random, _from_save) { this.last_said = RoleHelper.tryLoadSingleValueFromUniqueData(this.role, _save, -1); }
+	public Tracker(RoleDataSave _save, Maybe<RoleInfoSave> _info, Maybe<RoleDataSave> _disguise, System.Random _random, Func<RoleDataSave, RoleData> _from_save) : base(_save, _info, _disguise, _random, _from_save) { this.last_said = RoleHelper.tryLoadSingleValueFromUniqueData(this.role, _save, -1); }
 
     public static Roles roleValue;
     public override Roles role => roleValue;
@@ -41,7 +41,7 @@ public class Trapper : RoleData
 	{
 		get
 		{
-			return "Trapper";
+			return "Tracker";
 		}
 	}
 
@@ -65,8 +65,9 @@ public class Trapper : RoleData
 			{
 				new ValueTuple<DescriptionType, string>(DescriptionType.LYING_OR_TAINTED, TextHelper.whenIAmLyingOrTainted + ", I " + Keywords.ANNOUNCE.toString() + " a random value between 2 and 6 that is incorrect."),
 				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, $"My ability searches for the highest number of {Keywords.STEPS.toString()} that the two {TextHelper.evilRoles} furthest from each other would need to take to reach each other."),
-				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, $"If I can't find enough {TextHelper.evilRoles} for my info, I {Keywords.ANNOUNCE.toString()} \"Nothing stepped in my traps.\"")
-			};
+				// new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, $"If I can't find enough {TextHelper.evilRoles} for my info, I {Keywords.ANNOUNCE.toString()} \"Nothing stepped in my traps.\"")
+				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, $"If I can't find enough {TextHelper.evilRoles} for my info, I {Keywords.ANNOUNCE.toString()} \"The trail runs cold.\"")
+            };
 		}
 	}
 
@@ -147,16 +148,16 @@ public class Trapper : RoleData
 	// Token: 0x06003E16 RID: 15894 RVA: 0x000C5018 File Offset: 0x000C3218
 	private string englishInfo(string _data)
 	{
-		if (_data == "-1" || _data == "0")
-		{
-			return "Nothing stepped in my traps.";
-		}
-		if (_data == "1")
-		{
-			return "My traps are " + _data + " step apart.";
-		}
-		return $"My traps are {_data} steps apart.";
-	}
+        if (_data == "-1" || _data == "0")
+        {
+            return "The trail runs cold.";
+        }
+        if (_data == "1")
+        {
+            return "The trail is " + _data + " step long.";
+        }
+        return $"The trail is {_data} steps long.";
+    }
 
 	// Token: 0x17000E95 RID: 3733
 	// (get) Token: 0x06003E17 RID: 15895 RVA: 0x0001691C File Offset: 0x00014B1C
@@ -206,24 +207,24 @@ public class Trapper : RoleData
 	// Token: 0x04001FB9 RID: 8121
 	private int last_said = -1;
 }
-public class TrapperFactory : IRoleDataFactory
+public class TrackerFactory : IRoleDataFactory
 {
     public RoleData CreateEmpty()
     {
-        return new Trapper(new Random());
+        return new Tracker(new Random());
     }
 
     public RoleData CreateSetRole(int address, (int, int) boardPos, Random rand, Maybe<RoleData> _true_self, SerializableDictionary<string, SpecialFlagData> _special_flags)
     {
-        return new Trapper(address, new Vector2Int(boardPos.Item1, boardPos.Item2), rand, _true_self, _special_flags);
+        return new Tracker(address, new Vector2Int(boardPos.Item1, boardPos.Item2), rand, _true_self, _special_flags);
     }
     public RoleData disguiseFromSave(RoleDataSave _save, Random _rand)
     {
-        return new Trapper(_save, new Maybe<Save.RoleInfoSave>(), new Maybe<Save.RoleDataSave>(), _rand, _rs => _rs.disguiseFromSave(_rand));
+        return new Tracker(_save, new Maybe<Save.RoleInfoSave>(), new Maybe<Save.RoleDataSave>(), _rand, _rs => _rs.disguiseFromSave(_rand));
     }
 
     public RoleData fromSave(RoleSave _save, Random _rand)
     {
-        return new Trapper(_save.data, _save.info.maybe(), _save.disguise, _rand, _rs => _rs.disguiseFromSave(_rand));
+        return new Tracker(_save.data, _save.info.maybe(), _save.disguise, _rand, _rs => _rs.disguiseFromSave(_rand));
     }
 }

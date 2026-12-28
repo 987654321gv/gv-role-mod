@@ -128,8 +128,8 @@ public class Mistwalker : RoleData
 	{
 		return new RoleGenerationConstraints(new List<AdvancedGenerationConstraint>
 		{
-			new SuspectRequireRoleGC(RoleClassifications.MEDDLER, 4, false, true),
-			new SuspectRequireRoleGC(RoleClassifications.UNDERLING, 6, false, true)
+			new SuspectRequireRoleGC(RoleClassifications.MEDDLER, 5, false, true),
+			new SuspectRequireRoleGC(RoleClassifications.UNDERLING, 8, false, true)
 		});
 	}
 

@@ -80,6 +80,7 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Silvertongue", Silvertongue.ID, Core, _mod_path);
         RegisterSpriteFromName("Tracker", Tracker.ID, Core, _mod_path);
         RegisterSpriteFromName("Blackjack",Blackjack.ID,Core,_mod_path);
+        RegisterSpriteFromName("Architect",Architect.ID,Core,_mod_path);
 
         // Register config file or images here.
     }
@@ -141,6 +142,7 @@ public class gvRolesMod : IDuperyPlugin
             Silvertongue.roleValue = RegisterRole(Core, Silvertongue.ID, new SilvertongueFactory(), classification: RoleClassifications.UNDERLING);
             Tracker.roleValue = RegisterRole(Core, Tracker.ID, new TrackerFactory());
             Blackjack.roleValue = RegisterRole(Core, Blackjack.ID,new BlackjackFactory(),generic:false,casino:true);
+            Architect.roleValue = RegisterRole(Core, Architect.ID, new ArchitectFactory());
 
 
 

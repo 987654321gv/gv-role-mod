@@ -120,6 +120,7 @@ public static class RolesSetsHelper{
         _regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Tracker.roleValue,Ranger.roleValue,Forger.roleValue,Roles.SNIPER,PoisonPen.roleValue},"Social Distancing", RoleSetsGraph.SetsType.OFFICE);
 		_regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Jeweler.roleValue,Roles.STALKER,Roles.MOBSTER,Conformist.roleValue,Ringleader.roleValue },"Peer Pressure",RoleSetsGraph.SetsType.OFFICE);
 		_regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Shuffler.roleValue,Minter.roleValue,Roles.MUTT,Roles.JOKER_R,Stacker.roleValue },"Card Collector", RoleSetsGraph.SetsType.CASINO);
+        _regionData.register_modded_set(ref tier_up_sets, new List<Roles>{Architect.roleValue,Roles.CLOCK_MAKER,Locksmith.roleValue,Roles.BELFRY,Roles.FEARMONGER}, "Structural Instability", RoleSetsGraph.SetsType.OFFICE);
     }
     public static RoleSetsGraph get_moded_set(List<Roles> roles, string name, 
     RoleSetsGraph.SetsType type = RoleSetsGraph.SetsType.OFFICE | RoleSetsGraph.SetsType.DOCKS | RoleSetsGraph.SetsType.CASINO,

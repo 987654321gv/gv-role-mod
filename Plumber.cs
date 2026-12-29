@@ -126,7 +126,7 @@ public class Plumber : RoleData
 		{
 			return _board;
 		}
-		if (_board.getRolesInColumn(base.board_position, base.case_ref.board_size, false).Count == 0)
+		if (_board.getRolesInColumn(base.board_position, base.case_ref.board_size, false).whereSelect((RoleData _r) => _r.getVisualAlignment() == Alignments.GOOD, (RoleData _r) => _r).Count == 0)
 		{
 			return _board;
 		}

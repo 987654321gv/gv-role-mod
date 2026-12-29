@@ -137,7 +137,13 @@ public override string english_name
 			return true;
 		}
 	}
-
+	public override string credits
+	{
+		get
+		{
+			return "gv";
+		}
+	}
 	// Token: 0x06003E98 RID: 16024 RVA: 0x0003E72F File Offset: 0x0003C92F
 	public override bool checkHoverFocus(CaseSnapshot _snap, Vector2Int _position, Either<RoleData, LocationData> _occupent)
 	{
